@@ -24,22 +24,28 @@ export function sidebar() {
 }
 
 export function createTodo() {
-  return createEl("form", { className: "form hidden" },
-    createEl("label", { text: "Title:"}),
-    createEl("input", { className: "textfield", type: "text", name: "title", placeholder: "Enter Title" }),
-    createEl("label", { text: "description:" }),
-    createEl("input", { className: "des", placeholder: "enter descripiton"}),
-    createEl("label", { text: "Due date:"}),
-    createEl("input", { type: "date"}),
-    createEl("label", { text: "Priority:" }),
-    createEl("select", { className: "p-options" },
-      createEl("option", { text: "High", value: "high"}),
-      createEl("option", { text: "Medium", value: "medium"}),
-      createEl("option", { text: "Low", vlaue: "low"}),
+  return createEl("form", { className: "form hidden", method: "dialog" },
+    createEl("label", { text: "Title:", for: "todo-title" }),
+    createEl("input", { id: "todo-title", className: "textfield", type: "text", name: "title", placeholder: "Enter title" }),
+    createEl("label", { text: "Description:", for: "todo-description" }),
+    createEl("input", { id: "todo-description", className: "des", type: "text", name: "description", placeholder: "Enter description" }),
+    createEl("label", { text: "Due date:", for: "todo-due-date" }),
+    createEl("input", { id: "todo-due-date", type: "date", name: "dueDate" }),
+    createEl("label", { text: "Priority:", for: "todo-priority" }),
+    createEl("select", { id: "todo-priority", className: "p-options", name: "priority" },
+      createEl("option", { text: "High", value: "high" }),
+      createEl("option", { text: "Medium", value: "medium" }),
+      createEl("option", { text: "Low", value: "low" }),
     ),
-    createEl("label", { text: "Notes" }),
-    createEl("input", {className: "notes", placeholder: "Notes"}),
-    createEl("button", { className: "submit", type: "submit", text: "SUBMIT"})
+    createEl("label", { text: "Notes:", for: "todo-notes" }),
+    createEl("textarea", { id: "todo-notes", className: "notes", name: "notes", placeholder: "Notes" }),
+    createEl("button", { className: "submit", type: "submit", text: "SUBMIT" })
+  );
+}
+
+export function todoCard() {
+  return createEl("div", { className: "cards" },
+    createTodo()
   );
 }
 
