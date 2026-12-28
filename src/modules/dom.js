@@ -17,14 +17,14 @@ export function header() {
 }
 
 export function sidebar() {
-  return createEl("section", { className: "sidebar" },
+  return createEl("aside", { className: "sidebar" },
     createEl("h1", { text: "Sidebar" }),
     createEl("h3", { className: "project-name", text: "Project" })
   )
 }
 
-export function addTodo() {
-  return createEl("form", { className: "form" },
+export function createTodo() {
+  return createEl("form", { className: "form hidden" },
     createEl("label", { text: "Title:"}),
     createEl("input", { className: "textfield", type: "text", name: "title", placeholder: "Enter Title" }),
     createEl("label", { text: "description:" }),
@@ -39,6 +39,10 @@ export function addTodo() {
     ),
     createEl("label", { text: "Notes" }),
     createEl("input", {className: "notes", placeholder: "Notes"}),
+    createEl("button", { className: "submit", type: "submit", text: "SUBMIT"})
+  );
+}
 
-  )
+export function addBtn() {
+  return createEl("button", { className: "addBtn", text: "ADD" });
 }

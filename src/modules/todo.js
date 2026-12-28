@@ -1,16 +1,10 @@
 export function nme() {
-  return "Plan";
+  return "Plan";  
 }
 
-export function des() {
-  return "hard value";
-}
 
-export function dte() {
-  let tdy = new Date();
-
-  return {
-    date: tdy.toDateString(),
-    time: tdy.toTimeString()
-  };
+export function showForm(btn, form) {
+  btn.addEventListener("click", (e) => {
+    form.classList.toggle("hidden");
+  });
 }
