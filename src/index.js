@@ -1,6 +1,8 @@
 import "./styles.css";
-import { nme, showForm } from "./modules/todo.js";
-import { header, sidebar, createForm, addBtn, todoCard }  from "./modules/dom.js";
+import { showForm } from "./modules/todo.js";
+
+import { header, sidebar, addBtn, createForm, todoCard }  from "./modules/dom.js";
+
 
 const hero = document.querySelector(".intro-sec");
 const content = document.querySelector(".content");
@@ -11,5 +13,4 @@ const form = createForm();
 hero.appendChild(header());
 
 content.append(sidebar(), btn, todoCard(form));
- 
-showForm(btn, form);
+showForm(btn, form, form.querySelector(".closeBtn"));
